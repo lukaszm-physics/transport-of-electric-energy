@@ -59,6 +59,7 @@ export function calculateTransmission({
 
   return {
     ...inputs, receivingVoltageV, householdVoltageV, turnsRatio, lineCurrentA, secondaryCurrentA,
+    conductorResistanceOhm: resistanceOhm / 2,
     voltageDropV, conductorDropV, sourceVoltageV, lossPowerW, sourcePowerW,
     villageEnergyJ: energyJ(villagePowerW, durationS),
     lossEnergyJ: energyJ(lossPowerW, durationS),

@@ -75,3 +75,13 @@ main{margin-top:14px}
 .lineColumns select{font:inherit;color:#096c62;background:white;padding:6px;border:1px solid #bcd1ca;border-radius:8px}
 .lineColumns .sum{margin-top:20px}
 @media(max-width:800px){.lineColumns{grid-template-columns:1fr;gap:12px}}
+.calculations{margin-top:12px}
+.calculations p{margin:0 0 12px}
+#quadratic{background:#f6faf8;padding:0 14px 12px;border:0;border-radius:10px}
+#quadratic b{display:block;margin-bottom:12px}
+#steps{margin:14px 0}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:12px 0;border-top:1px solid #dfe6e2}
+.step b{grid-column:1/-1;font-size:15px}
+.step span{color:#096c62;font-weight:600}
+.step div,#solution{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:750px){.step{grid-template-columns:1fr}}

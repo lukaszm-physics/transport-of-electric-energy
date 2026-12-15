@@ -1,7 +1,7 @@
-import {calculateTransmission, lineResistance} from './physics.js';
+import {calculateTransmission, lineResistance} from './physics.js?v=calc1';
 
 const $ = selector => document.querySelector(selector);
-const c = await fetch('./content.json?v=c4358c1').then(response => response.json());
+const c = await fetch('./content.json?v=calc1').then(response => response.json());
 const {ui:t, quantities:q, experiment:e} = c;
 const state = {...e.initial};
 let constant = false;
@@ -56,9 +56,51 @@ function landscape() {
   </svg>`;
 }
 function voltageIndices(text, svg = false) {
-  return text.replace(/U(fram|retur)/g, svg
-    ? 'U<tspan baseline-shift="sub" font-size="75%">$1</tspan>'
-    : 'U<sub>$1</sub>');
+  return text.replace(/([UR])(fram|retur)/g, svg
+    ? '$1<tspan baseline-shift="sub" font-size="75%">$2</tspan>'
+    : '$1<sub>$2</sub>');
+}
+
+function calculations() {
+  const a = c.calculations;
+  return `<details class="calculations"><summary>${a.title}</summary>
+    <p>${a.intro}</p><p id="method"></p>
+    <details id="quadratic"><summary>${a.deep}</summary>
+      <p>${a.derive}</p><b>U₁² − Uₖ · U₁ + R · P = 0</b>
+      <p>${a.root}</p><b>U₁ = (Uₖ + √(Uₖ² − 4 · R · P)) / 2</b>
+      <div id="solution"></div>
+    </details>
+    <div id="steps"></div><p>${a.turns}</p>
+  </details>`;
+}
+
+function renderCalculations(r) {
+  const a = c.calculations;
+  const {sourceVoltageV:k, receivingVoltageV:u, householdVoltageV:v,
+    lineCurrentA:i, secondaryCurrentA:j, conductorDropV:d, villagePowerW:p,
+    conductorResistanceOhm:h, resistanceOhm:R, turnsRatio:n} = r;
+  const f = format;
+  const eq = (...numbers) => numbers.some(x=>Math.abs(x-Number(x.toFixed(3)))>1e-8) ? '≈' : '=';
+  const step = (title,formula,numbers) => `<div class="step"><b>${title}</b>
+    <span>${voltageIndices(formula)}</span><div>${numbers}</div></div>`;
+  $('#method').textContent = constant ? a.fixed : a.regulated;
+  $('#quadratic').hidden = !constant;
+  $('#solution').textContent = `(${f(k)} V + √((${f(k)} V)² − 4 · ${f(R)} Ω · ${f(p)} W)) / 2 ${eq(k,R,u)} ${f(u)} V`;
+  const drop = `${f(i)} A · ${f(h)} Ω ${eq(i,h,d)} ${f(d)} V`;
+  const [nominal,low] = [state.receivingVoltageV,state.householdVoltageV].map(f);
+  $('#steps').innerHTML = [
+    step(a.current,'I₁ = P / U₁',`${f(p)} W / ${f(u)} V ${eq(u,i)} ${f(i)} A`),
+    step(a.resistance,'Rfram = Rretur = R / 2',`${f(R)} Ω / 2 ${eq(R,h)} ${f(h)} Ω`),
+    step(a.out,'Ufram = I₁ · Rfram',drop),
+    step(a.back,'Uretur = I₁ · Rretur',drop),
+    constant
+      ? step(a.primary,'U₁ = Uₖ − Ufram − Uretur',`${f(k)} V − ${f(d)} V − ${f(d)} V ${eq(k,d,u)} ${f(u)} V`)
+      : step(a.source,c.circuit.formula,$('#balance').textContent),
+    step(a.ratio,'N₁ / N₂ = U₁<sub>märk</sub> / U₂<sub>märk</sub>',`${nominal} V / ${low} V ${eq(n)} ${f(n)}`),
+    step(a.secondary,'U₂ = U₁ · N₂ / N₁',`${f(u)} V · (${low} V / ${nominal} V) ${eq(u,v)} ${f(v)} V`),
+    step(a.load,'I₂ = P / U₂',`${f(p)} W / ${f(v)} V ${eq(v,j)} ${f(j)} A`),
+    step(a.power,'U₁ · I₁ = U₂ · I₂ = P',`${f(u)} V · ${f(i)} A ${eq(u,i)} ${f(p)} W ${eq(v,j)} ${f(v)} V · ${f(j)} A`)
+  ].join('');
 }
 
 function circuit() {
@@ -86,6 +128,14 @@ function circuit() {
         <path d="M596 105V74H892V117M892 189V232H596V201"/>
         <rect x="881" y="117" width="22" height="72" fill="white"/>
       </g>
+      <g font-weight="600">
+        <text x="458" y="52">I₁ = <tspan data-key="lineCurrentA"></tspan></text>
+        <text x="727" y="52">I₂ = <tspan data-key="secondaryCurrentA"></tspan></text>
+        <text x="306" y="110">${voltageIndices('Rfram',true)} = <tspan data-key="conductorResistanceOhm"></tspan></text>
+        <text x="306" y="204">${voltageIndices('Rretur',true)} = <tspan data-key="conductorResistanceOhm"></tspan></text>
+        <text x="512" y="110" fill="#087469">N₁</text>
+        <text x="622" y="110" fill="#455aaa">N₂</text>
+      </g>
       ${reading(196,145,d.source,'Uₖ','sourceVoltageV','#173740')}
       ${reading(306,21,d.out,'Ufram','conductorDropV','#ae4118')}
       ${reading(306,266,d.back,'Uretur','conductorDropV','#ae4118')}
@@ -95,6 +145,7 @@ function circuit() {
     </svg></div>
     <div class="hint">${d.scroll}</div>
     <div class="sum">${voltageIndices(d.formula)}<strong id="balance"></strong><small id="rounding">${d.rounding}</small></div>
+    ${calculations()}
     <p>${d.note}</p><p>${d.secondaryNote}</p>
   </section>`;
 }
@@ -170,6 +221,7 @@ function render() {
   const [source,out,primary,back] = terms.map(n=>value('sourceVoltageV',n));
   const rounded = terms.some(n=>Math.abs(n-Number(n.toFixed(3)))>1e-8);
   $('#balance').textContent = [source, rounded ? '≈' : '=', out, '+', primary, '+', back].join(' ');
+  renderCalculations(result);
   $('#rounding').hidden = !rounded;
   const base = operatingPoint(reference);
   document.querySelectorAll('[data-key]').forEach(el=>{

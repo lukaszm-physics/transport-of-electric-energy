@@ -89,6 +89,10 @@
       "label": "Tvärsnittsarea per ledare",
       "unit": "mm²",
       "displayFactor": 1000000
+    },
+    "conductorResistanceOhm": {
+      "label": "Resistans per ledare",
+      "unit": "Ω"
     }
   },
   "explanations": [
@@ -242,5 +246,25 @@
     "secondaryNote": "Sekundärspolen är magnetiskt kopplad till primärspolen. Dess spänning U₂ ligger över byns last och ingår därför inte i summan för primärkretsen.",
     "scroll": "Svep i schemat för att se hela kretsen.",
     "rounding": "Värdena är avrundade."
+  },
+  "calculations": {
+    "title": "Visa beräkningar",
+    "intro": "P är effekten som byn tar emot. R är ledarnas sammanlagda resistans. Vi räknar med full precision och avrundar bara de visade värdena.",
+    "current": "Ström genom ledningarna och primärspolen",
+    "resistance": "Resistans i varje ledare",
+    "out": "Spänning över framledningen",
+    "back": "Spänning över återledningen",
+    "primary": "Spänning över primärspolen",
+    "source": "Kraftverkets polspänning",
+    "ratio": "Transformatorns omsättning",
+    "secondary": "Spänning över sekundärspolen",
+    "load": "Ström genom sekundärspolen",
+    "power": "Samma effekt på båda sidor av transformatorn",
+    "turns": "N₁ och N₂ anger antalet varv på respektive spole. Vi bestämmer deras förhållande från märkspänningarna. Spolarna i bilden är schematiska.",
+    "fixed": "Vid konstant polspänning beror I₁ och U₁ på varandra. Vi löser först ut U₁ med ekvationen nedan. När lasten ökar stiger strömmen och spänningsfallen blir större. Då sjunker både U₁ och U₂.",
+    "deep": "Fördjupning för konstant polspänning",
+    "derive": "Sätt in I₁ = P / U₁ i U₁ = Uₖ − R · I₁ och multiplicera båda led med U₁.",
+    "root": "Vi väljer lösningen med plustecken. Då närmar sig U₁ kraftverkets polspänning när lasten går mot noll.",
+    "regulated": "Vid reglerad polspänning är U₁ given av den valda märkspänningen. Kraftverket kompenserar för spänningsfallen i båda ledarna."
   }
 }
