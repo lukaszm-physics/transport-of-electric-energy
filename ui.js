@@ -55,12 +55,18 @@ function landscape() {
   ${[460,480,500].map(x=>`<path d="M${x} 122q-7-7 0-14t0-14"/>`).join('')}</g>
   </svg>`;
 }
+function voltageIndices(text, svg = false) {
+  return text.replace(/U(fram|retur)/g, svg
+    ? 'U<tspan baseline-shift="sub" font-size="75%">$1</tspan>'
+    : 'U<sub>$1</sub>');
+}
+
 function circuit() {
   const d = c.circuit;
   const reading = (x,y,label,symbol,key,color) =>
     `<g transform="translate(${x} ${y})">
       <text>${label}</text>
-      <text y="25" fill="${color}" font-weight="700">${symbol} = <tspan data-key="${key}"></tspan></text>
+      <text y="25" fill="${color}" font-weight="700">${voltageIndices(symbol, true)} = <tspan data-key="${key}"></tspan></text>
     </g>`;
   return `<section class="circuit">
     <h2>${d.title}</h2>
@@ -88,7 +94,7 @@ function circuit() {
       <text x="892" y="51">${d.load}</text>
     </svg></div>
     <div class="hint">${d.scroll}</div>
-    <div class="sum">${d.formula}<strong id="balance"></strong><small id="rounding">${d.rounding}</small></div>
+    <div class="sum">${voltageIndices(d.formula)}<strong id="balance"></strong><small id="rounding">${d.rounding}</small></div>
     <p>${d.note}</p><p>${d.secondaryNote}</p>
   </section>`;
 }
@@ -139,7 +145,7 @@ ${slider('durationS',10,600,10)}
 <section class="read">
 ${panel(e.title,`<p>${e.predict}</p><p>${e.compare}</p><button id="start">${t.experiment}</button>${panel(t.answer,`<p>${e.answer}</p><p>${e.followUp}</p>`)}`)}
 ${panel(t.details,Object.keys(q).map(key=>`<div class="row">${q[key].label}<b data-key="${key}"></b></div>`).join(''))}
-${panel(t.theory,c.explanations.map(item=>`<h3>${item.title}</h3><b>${item.formula}</b><p>${item.text}</p>${item.answer ? panel(t.answer,item.answer.map(text=>`<p>${text}</p>`).join('')) : ''}`).join(''))}
+${panel(t.theory,c.explanations.map(item=>`<h3>${item.title}</h3><b>${voltageIndices(item.formula)}</b><p>${item.text}</p>${item.answer ? panel(t.answer,item.answer.map(text=>`<p>${text}</p>`).join('')) : ''}`).join(''))}
 ${panel(t.model,'<ul>'+c.assumptions.map(a=>`<li>${a}</li>`).join('')+'</ul>')}
 </section>`;
 
