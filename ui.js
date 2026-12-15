@@ -97,7 +97,7 @@ function renderCalculations(r) {
       ? step(a.primary,'U₁ = Uₖ − Ufram − Uretur',`${f(k)} V − ${f(d)} V − ${f(d)} V ${eq(k,d,u)} ${f(u)} V`)
       : step(a.source,c.circuit.formula,$('#balance').textContent),
     step(a.ratio,'N₁ / N₂ = U₁<sub>märk</sub> / U₂<sub>märk</sub>',`${nominal} V / ${low} V ${eq(n)} ${f(n)}`),
-    step(a.secondary,'U₂ = U₁ · N₂ / N₁',`${f(u)} V · (${low} V / ${nominal} V) ${eq(u,v)} ${f(v)} V`),
+    step(a.secondary,'U₂ = U₁ · N₂ / N₁',`${f(u)} V · (${low} / ${nominal}) ${eq(u,v)} ${f(v)} V`),
     step(a.load,'I₂ = P / U₂',`${f(p)} W / ${f(v)} V ${eq(v,j)} ${f(j)} A`),
     step(a.power,'U₁ · I₁ = U₂ · I₂ = P',`${f(u)} V · ${f(i)} A ${eq(u,i)} ${f(p)} W ${eq(v,j)} ${f(v)} V · ${f(j)} A`)
   ].join('');
