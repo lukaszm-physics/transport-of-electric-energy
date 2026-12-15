@@ -81,8 +81,8 @@ function circuit() {
         <rect x="881" y="117" width="22" height="72" fill="white"/>
       </g>
       ${reading(196,145,d.source,'Uₖ','sourceVoltageV','#173740')}
-      ${reading(306,21,d.out,'ΔUfram','conductorDropV','#ae4118')}
-      ${reading(306,266,d.back,'ΔUretur','conductorDropV','#ae4118')}
+      ${reading(306,21,d.out,'Ufram','conductorDropV','#ae4118')}
+      ${reading(306,266,d.back,'Uretur','conductorDropV','#ae4118')}
       ${reading(436,145,d.primary,'U₁',voltage,'#087469')}
       ${reading(704,145,d.secondary,'U₂','householdVoltageV','#455aaa')}
       <text x="892" y="51">${d.load}</text>
@@ -113,9 +113,9 @@ ${circuit()}
 </div><p id="modeText"></p></div>
 <div>${slider('villagePowerW',0,200000,10000)}
 <div class="voltages" aria-live="polite">
-<div>${t.sourceV} · Uₖ<strong data-key="sourceVoltageV"></strong></div>
-<div>${c.circuit.primary} · U₁<strong data-key="receivingVoltageV"></strong></div>
-<div>${t.homeV} · U₂<strong data-key="householdVoltageV"></strong></div>
+<div>${t.sourceV} Uₖ<strong data-key="sourceVoltageV"></strong></div>
+<div>${c.circuit.primary} U₁<strong data-key="receivingVoltageV"></strong></div>
+<div>${t.homeV} U₂<strong data-key="householdVoltageV"></strong></div>
 </div></div></section>
 <div class="grid">
 <section><h2>${t.controls}</h2>${slider(voltage,5000,40000,1000)}

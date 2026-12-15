@@ -149,7 +149,7 @@
     },
     {
       "title": "Vad händer vid tomgång?",
-      "formula": "P_by = 0 W ⇒ I = 0 A ⇒ ΔU = 0 V",
+      "formula": "P_by = 0 W ⇒ I = 0 A ⇒ Ufram = Uretur = 0 V",
       "text": "När byn inte tar ut någon effekt finns det fortfarande spänning över spolarna. I vår ideala modell går ingen ström genom ledningarna. Då blir både spänningsfallet och förlusteffekten noll. Vid konstant polspänning får primärspolen hela kraftverkets polspänning. Vid reglerad polspänning får hushållen fortfarande 230 V. Verkningsgraden är odefinierad eftersom både tillförd och mottagen effekt är noll."
     },
     {
@@ -236,7 +236,7 @@
     "primary": "Primärspole",
     "secondary": "Sekundärspole",
     "load": "Byns last",
-    "formula": "Uₖ = ΔUfram + U₁ + ΔUretur",
+    "formula": "Uₖ = Ufram + U₁ + Uretur",
     "description": "Kraftverkets växelspänningskälla, framledningen, primärspolen och återledningen bildar en sluten krets. Sekundärspolen och byns last bildar en egen krets.",
     "note": "Vi antar att ledningarna har lika stor resistans. Varje ledning står då för halva spänningsfallet. I modellen är spänningarna i fas, så vi kan summera effektivvärdena i primärkretsen.",
     "secondaryNote": "Sekundärspolen är magnetiskt kopplad till primärspolen. Dess spänning U₂ ligger över byns last och ingår därför inte i summan för primärkretsen.",
