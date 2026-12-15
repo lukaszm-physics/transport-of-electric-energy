@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f2;color:#173740;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:24px auto 60px}
+header,label,.ends,.row,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+small{color:#106b64;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.045em;line-height:1.1;margin:10px 0}
+p{max-width:76ch}
+.lead{margin:0 0 22px;color:#49636a;font-size:18px}
+section{background:white;border:1px solid #dce4df;border-radius:18px;padding:22px 26px;box-shadow:0 3px 6px #19353506}
+.scene{padding:0;overflow:hidden}
+svg{display:block;width:100%}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);padding:17px 0;text-align:center;font-size:14px;color:#50666b}
+.stats div+div{border-left:1px solid #dfe6e2}
+strong{display:block;font-size:clamp(18px,2vw,24px);color:#163d46}
+.stats div:nth-child(3) strong,#now b{color:#ba481b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0;align-items:start}
+h2{font-size:21px;margin:0 0 16px;letter-spacing:-.025em}
+button{border:1px solid #bcd1ca;border-radius:10px;background:white;color:#10655f;font:600 14px system-ui;padding:10px 15px;cursor:pointer}
+button:hover{background:#e2f4ee}
+button:disabled{opacity:.45;cursor:default}
+#double,#start{background:#096c62;color:white;border-color:transparent}
+#double:hover,#start:hover{background:#064d46}
+label{margin-top:14px;font-weight:500}
+output{color:#076b61;font-size:19px;font-weight:700;white-space:nowrap}
+input{width:100%;margin:12px 0 0;accent-color:#08786c;cursor:pointer}
+.ends,.note{font-size:13px;color:#52686c}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin:18px 0}
+.track{height:16px;border-radius:5px;background:#edf0ee;margin:8px 0 20px;overflow:hidden}
+.track div{height:100%;background:#687f86;border-radius:inherit}
+#now .track div{background:#e77640}
+.note{margin:24px 0 0}
+summary{font-weight:650;cursor:pointer;color:#115e59;padding:12px 0}
+details{border-top:1px solid #e1e9e5}
+.read{padding-block:6px}
+.read>details:first-child{border:0}
+.read details[open]{padding-bottom:18px}
+.read button{margin-bottom:16px}
+.row{margin-top:10px}
+b,strong,output{font-variant-numeric:tabular-nums}
+.row b{white-space:nowrap}
+@media(max-width:800px){
+.grid{grid-template-columns:1fr}
+section{padding:16px}
+.stats{grid-template-columns:repeat(6,1fr);row-gap:14px;font-size:12px}
+.stats div{grid-column:span 2}
+.stats div:nth-child(n+4){grid-column:span 3}
+.stats div:nth-child(4){border:none}
+small{font-size:10px;letter-spacing:1px}
+body{font-size:14px}
+.lead{font-size:16px}
+button{padding:9px 10px;font-size:13px}
+main{margin-top:14px}
+}
+.circuit{margin-top:8px}
+.diagram{overflow-x:auto;border-radius:12px;background:#f6faf8}
+.diagram svg{min-width:800px;text-anchor:middle;font-size:18px;fill:#173740}
+.sum{margin-top:16px;text-align:center;background:#e6f4ee;padding:12px;border-radius:10px}
+.sum strong{font-size:clamp(16px,2vw,22px)}
+.sum small,.hint{font-size:13px;text-transform:none;letter-spacing:normal}
+.circuit p{max-width:none;margin-bottom:0}
+.hint{display:none}
+@media(max-width:910px){.hint{display:block;color:#52686c;margin-top:6px}}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+.mode label{margin-top:0}
+.choices,.voltages{display:flex;gap:6px}
+.choices button{flex:1;padding:10px 6px}
+.choices [aria-pressed=true]{background:#096c62;color:white}
+#modeText{font-size:15px;margin-bottom:0}
+.voltages{justify-content:space-between;margin-top:14px;color:#49636a;font-size:13px;flex-wrap:wrap}
+.voltages strong{font-size:17px}
+.voltages div:last-child strong{color:#455aaa}
+@media(max-width:900px){.mode{grid-template-columns:1fr;gap:16px}}
+.lineSettings{margin-bottom:18px}
+.lineColumns{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.lineColumns select{font:inherit;color:#096c62;background:white;padding:6px;border:1px solid #bcd1ca;border-radius:8px}
+.lineColumns .sum{margin-top:20px}
+@media(max-width:800px){.lineColumns{grid-template-columns:1fr;gap:12px}}

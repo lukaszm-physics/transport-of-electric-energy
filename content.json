@@ -1,0 +1,246 @@
+{
+  "language": "sv",
+  "title": "Från kraftverket till byn",
+  "question": "Varför transporterar vi elektrisk energi vid hög spänning?",
+  "intro": "Hur kan vi överföra samma effekt till byn och samtidigt minska den andel av energin som omvandlas till inre energi i ledningarna och omgivningen?",
+  "stations": {
+    "source": "Kraftverket",
+    "line": "Kraftledningen",
+    "transformer": "Transformatorn",
+    "village": "Byn"
+  },
+  "quantities": {
+    "villagePowerW": {
+      "label": "Byns effektbehov",
+      "unit": "W"
+    },
+    "receivingVoltageV": {
+      "label": "Överföringsspänning vid byn",
+      "unit": "V"
+    },
+    "householdVoltageV": {
+      "label": "Spänning till hushållen",
+      "unit": "V"
+    },
+    "resistanceOhm": {
+      "label": "Fram- och återledningens sammanlagda resistans",
+      "unit": "Ω"
+    },
+    "durationS": {
+      "label": "Drifttid",
+      "unit": "s"
+    },
+    "turnsRatio": {
+      "label": "Varvtalsförhållande mellan primär- och sekundärspolen",
+      "unit": ""
+    },
+    "lineCurrentA": {
+      "label": "Ström i kraftledningen",
+      "unit": "A"
+    },
+    "secondaryCurrentA": {
+      "label": "Sammanlagd ström till hushållen",
+      "unit": "A"
+    },
+    "voltageDropV": {
+      "label": "Spänningsfall i ledningen",
+      "unit": "V"
+    },
+    "sourceVoltageV": {
+      "label": "Spänning vid kraftverket",
+      "unit": "V"
+    },
+    "lossPowerW": {
+      "label": "Förlusteffekt i ledningen",
+      "unit": "W"
+    },
+    "sourcePowerW": {
+      "label": "Effekt från kraftverket",
+      "unit": "W"
+    },
+    "villageEnergyJ": {
+      "label": "Energi till byn",
+      "unit": "J"
+    },
+    "lossEnergyJ": {
+      "label": "Ökning av ledningarnas och omgivningens inre energi",
+      "unit": "J"
+    },
+    "sourceEnergyJ": {
+      "label": "Energi från kraftverket",
+      "unit": "J"
+    },
+    "efficiency": {
+      "label": "Verkningsgrad",
+      "unit": "%",
+      "displayFactor": 100,
+      "undefinedText": "Ingen effekt överförs"
+    },
+    "conductorDropV": {
+      "label": "Spänningsfall per ledning",
+      "unit": "V"
+    },
+    "distanceM": {
+      "label": "Avstånd till byn",
+      "unit": "km",
+      "displayFactor": 0.001
+    },
+    "areaM2": {
+      "label": "Tvärsnittsarea per ledare",
+      "unit": "mm²",
+      "displayFactor": 1000000
+    }
+  },
+  "explanations": [
+    {
+      "title": "Hur mycket ström behövs?",
+      "formula": "P = U · I",
+      "text": "P är effekten som byn tar emot. U är spänningen precis före transformatorn och I är strömmen i kraftledningen. Om vi fördubblar U räcker halva strömmen för att ge byn samma effekt."
+    },
+    {
+      "title": "Vart tar energin vägen i ledningarna?",
+      "formula": "P_förlust = I² · R",
+      "text": "När ström går genom en ledare med resistans omvandlas elektrisk energi till inre energi i ledaren. Ledaren kan sedan överföra energi till omgivningen, till exempel till luften. Om ledarens temperatur är konstant kan hela tillskottet gå vidare till omgivningen. Modellen beräknar den sammanlagda ökningen av inre energi i ledningarna och omgivningen. Hur ökningen fördelas mellan dem beräknas inte."
+    },
+    {
+      "title": "Varför räknar vi avståndet två gånger?",
+      "formula": "R = ρ · 2L / A",
+      "text": "L är avståndet till byn. När byn ligger 10 km bort behövs 10 km framledning och 10 km återledning. Båda bidrar till resistansen. Fördubblar du avståndet fördubblas resistansen. Fördubblar du i stället ledarnas tvärsnittsarea A halveras resistansen. Vid samma ström ändras förlusteffekten i samma proportion som resistansen."
+    },
+    {
+      "title": "Vad spelar materialet för roll?",
+      "formula": "ρ = R · A / (2L)",
+      "text": "Resistiviteten ρ beskriver hur starkt materialet motverkar ström. Vid 20 °C använder vi 2,65 · 10⁻⁸ Ω·m för aluminium och 1,72 · 10⁻⁸ Ω·m för koppar. Med 10 km till byn och 50 mm² per ledare blir resistansen 10,6 Ω för aluminium och 6,88 Ω för koppar. Byt från aluminium till koppar och se hur förlusteffekten ändras."
+    },
+    {
+      "title": "Vad behöver kraftverket leverera?",
+      "formula": "U_kraftverk = U + I · R",
+      "text": "Spänningen sjunker med I · R längs ledningen. Vid reglerad polspänning kompenserar kraftverket för fallet. Vid konstant polspänning minskar i stället primärspänningen när strömmen ökar."
+    },
+    {
+      "title": "Vad händer i transformatorn?",
+      "formula": "U₁ / U₂ = N₁ / N₂ = I₂ / I₁",
+      "text": "Primärspolen på ledningssidan har fler trådvarv än sekundärspolen på hushållssidan. Antalen varv N₁ och N₂ bestämmer hur mycket spänningen sänks. I en ideal transformator är effekten lika stor på båda sidor. Därför är strömmen större på sidan med lägre spänning när byn använder el."
+    },
+    {
+      "title": "Vilken tid avses med t?",
+      "formula": "E_förlust = P_förlust · t",
+      "text": "Drifttiden t är den tid som kraftverket levererar effekt till byn med de inställningar du har valt. Väljer du 60 s räknar modellen på en hel minuts drift. Det är alltså ingen mätning av hur lång tid det tar för energin att nå byn. När du ändrar ett reglage räknas hela perioden om med de nya värdena."
+    },
+    {
+      "title": "Hur stor andel når fram?",
+      "formula": "η = P_by / P_kraftverk",
+      "text": "Verkningsgraden anger hur stor del av kraftverkets effekt som når byn. Vid 90 % verkningsgrad når 90 av varje 100 joule fram. Resterande 10 J ökar den inre energin i ledningarna och omgivningen."
+    },
+    {
+      "title": "Hur påverkar tiden energin?",
+      "formula": "E = P · t",
+      "text": "En watt är en joule per sekund. Vid startvärdena är förlusteffekten 1 060 W. Ledningarnas och omgivningens sammanlagda inre energi ökar därför med 1 060 J varje sekund. På 60 s blir ökningen 63 600 J och på 120 s blir den 127 200 J. Byn får också dubbelt så mycket energi under den längre tiden. Effekterna och verkningsgraden är oförändrade."
+    },
+    {
+      "title": "Vad betyder byns last?",
+      "formula": "P_förlust = R · (P_by / U₁)²",
+      "text": "Lasten är alla apparater som tillsammans tar emot elektrisk effekt i byn. Om 50 hushåll använder 2 kW var blir effektbehovet 100 kW. Vid reglerad polspänning och 10 kV över primärspolen ökar strömmen från 10 A till 20 A när effektbehovet fördubblas. Vid 10,6 Ω ökar förlusteffekten då från 1 060 W till 4 240 W."
+    },
+    {
+      "title": "Vad händer när fler apparater kopplas in?",
+      "formula": "U₂ = (Uₖ − I · R) · N₂ / N₁",
+      "text": "Återställ till 10 kV och 10,6 Ω. Öka effektbehovet från 100 till 200 kW och växla mellan driftlägena. Vilken spänning ändras i varje läge? Vid konstant polspänning blir strömmen lite mer än dubbelt så stor eftersom byn tar ut den begärda effekten även vid lägre spänning."
+    },
+    {
+      "title": "Vad händer vid tomgång?",
+      "formula": "P_by = 0 W ⇒ I = 0 A ⇒ ΔU = 0 V",
+      "text": "När byn inte tar ut någon effekt finns det fortfarande spänning över spolarna. I vår ideala modell går ingen ström genom ledningarna. Då blir både spänningsfallet och förlusteffekten noll. Vid konstant polspänning får primärspolen hela kraftverkets polspänning. Vid reglerad polspänning får hushållen fortfarande 230 V. Verkningsgraden är odefinierad eftersom både tillförd och mottagen effekt är noll."
+    },
+    {
+      "title": "Spelar det någon roll när elen används?",
+      "formula": "100 kW · 120 s = 200 kW · 60 s",
+      "text": "Prova de två fallen med reglerad polspänning och samma ledning. Byn får 12 MJ i båda fallen. Vid dubbel effekt blir förlusteffekten fyra gånger så stor. Eftersom tiden samtidigt halveras blir ökningen av inre energi i ledningarna och omgivningen dubbelt så stor. Hur skulle byn kunna minska förlusterna genom att sprida ut användningen?",
+      "answer": [
+        "Byn kan minska förlusterna genom att låta apparater som kräver hög effekt gå vid olika tider. Till exempel kan två grupper av elbilar laddas i tur och ordning i stället för samtidigt.",
+        "Med 10 kV över primärspolen och 10,6 Ω i ledningarna får byn 12 MJ i båda fallen. Vid 100 kW i 120 s ökar ledningarnas och omgivningens inre energi med 1 060 W · 120 s = 127 200 J. Vid 200 kW i 60 s blir ökningen 4 240 W · 60 s = 254 400 J.",
+        "När laddningen sprids ut över dubbelt så lång tid halveras strömmen. Förlusteffekten sjunker då till en fjärdedel. Totalt halveras energiförlusten och kraftverket behöver leverera 127 200 J mindre."
+      ]
+    }
+  ],
+  "experiment": {
+    "title": "Fördubbla överföringsspänningen",
+    "initial": {
+      "villagePowerW": 100000,
+      "receivingVoltageV": 10000,
+      "householdVoltageV": 230,
+      "durationS": 60,
+      "distanceM": 10000,
+      "areaM2": 5e-05,
+      "material": "aluminium"
+    },
+    "change": {
+      "receivingVoltageV": 20000
+    },
+    "predict": "Vad tror du händer med strömmen och förlusteffekten när spänningen vid byn ökar från 10 000 V till 20 000 V?",
+    "compare": "Behåll byns effektbehov, hushållsspänningen och resistansen. Jämför hur mycket energi byn får under en minut och hur mycket den inre energin i ledningarna och omgivningen ökar under samma minut.",
+    "answer": "Strömmen minskar från 10 A till 5 A. Förlusteffekten sjunker från 1 060 W till 265 W. Ledningarnas och omgivningens sammanlagda inre energi ökar med 63 600 J i det första fallet och 15 900 J i det andra. Byn får 6 000 000 J i båda fallen.",
+    "followUp": "Hur mycket mindre energi behöver kraftverket leverera under minuten? Förklara varför hushållen ändå får samma spänning."
+  },
+  "assumptions": [
+    "Vi räknar med enfas växelström. Spänning och ström anges som effektivvärden och är i fas, så effektfaktorn är 1.",
+    "Ledarna har samma tvärsnittsarea och resistiviteten hålls vid värdet för 20 °C. Vi bortser från temperaturändringar, induktans och kapacitans.",
+    "Transformatorn är förlustfri. Vi väljer ett passande varvtalsförhållande för varje överföringsspänning.",
+    "Varje jämförelse gäller stabil drift. Vi räknar med att kraftverket kan leverera den spänning och effekt som behövs.",
+    "Byn tar ut den inställda effekten även när spänningen varierar. Transformatorns omsättning är konstant när lasten eller ledningsresistansen ändras."
+  ],
+  "ui": {
+    "topic": "Fysik  /  Elektrisk energi",
+    "reset": "Återställ",
+    "controls": "Ändra spänningen",
+    "compare": "Förlusteffekt",
+    "base": "Startvärde",
+    "now": "Nu",
+    "double": "Fördubbla",
+    "save": "Spara som jämförelse",
+    "more": "Fler inställningar",
+    "details": "Alla mätvärden",
+    "theory": "Så fungerar det",
+    "model": "Modellens antaganden",
+    "answer": "Visa facit",
+    "experiment": "Starta försöket",
+    "heat": "Förlusteffekt",
+    "current": "Ström",
+    "description": "Schematisk bild av ett vattenkraftverk, en kraftledning och en transformator som sänker spänningen till byn.",
+    "saved": "Sparat värde",
+    "fixed": "Jämförelsen använder samma effektbehov och resistans som nu.",
+    "mode": "Driftläge",
+    "regulated": "Reglerad polspänning",
+    "constant": "Konstant polspänning",
+    "regulatedText": "Kraftverket anpassar polspänningen så att hushållen får 230 V. Prova att öka byns effektbehov.",
+    "constantText": "Polspänningen är låst till värdet vid 100 kW och 10,6 Ω för vald märkspänning. Öka lasten och följ hur hushållens spänning sjunker.",
+    "nominal": "Primärspolens märkspänning",
+    "sourceV": "Kraftverket",
+    "homeV": "Hushållen",
+    "fixedNote": "Staplarna visar faktisk primärspänning. Varje märkspänning ger en egen fast polspänning.",
+    "lineTitle": "Kraftledning och tid",
+    "material": "Ledarmaterial",
+    "materials": {
+      "aluminium": "Aluminium",
+      "copper": "Koppar"
+    },
+    "total": "Total resistans",
+    "thermal": "Ökning av inre energi i ledningarna och omgivningen under drifttiden",
+    "lengthNote": "Strömmen går genom två lika långa ledare. Den totala ledarlängden är dubbla avståndet till byn."
+  },
+  "circuit": {
+    "title": "Spänningar i kretsen",
+    "source": "Polspänning",
+    "out": "Framledning",
+    "back": "Återledning",
+    "primary": "Primärspole",
+    "secondary": "Sekundärspole",
+    "load": "Byns last",
+    "formula": "Uₖ = ΔUfram + U₁ + ΔUretur",
+    "description": "Kraftverkets växelspänningskälla, framledningen, primärspolen och återledningen bildar en sluten krets. Sekundärspolen och byns last bildar en egen krets.",
+    "note": "Vi antar att ledningarna har lika stor resistans. Varje ledning står då för halva spänningsfallet. I modellen är spänningarna i fas, så vi kan summera effektivvärdena i primärkretsen.",
+    "secondaryNote": "Sekundärspolen är magnetiskt kopplad till primärspolen. Dess spänning U₂ ligger över byns last och ingår därför inte i summan för primärkretsen.",
+    "scroll": "Svep i schemat för att se hela kretsen.",
+    "rounding": "Värdena är avrundade."
+  }
+}
