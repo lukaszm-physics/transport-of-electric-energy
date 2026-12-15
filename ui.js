@@ -1,7 +1,7 @@
 import {calculateTransmission, lineResistance} from './physics.js';
 
 const $ = selector => document.querySelector(selector);
-const c = await fetch('./content.json').then(response => response.json());
+const c = await fetch('./content.json?v=c4358c1').then(response => response.json());
 const {ui:t, quantities:q, experiment:e} = c;
 const state = {...e.initial};
 let constant = false;
